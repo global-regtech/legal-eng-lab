@@ -1,0 +1,10 @@
+{
+  "eli": "eli/reg/2016/679/oj",
+  "version_date": "2016-05-04",
+  "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+  "retrieved_on": "2026-11-28",
+  "raw_sha256": "4e6960a752cc260f65ef188d7d978be7905a5b45df3200c28ad7e8e056a170e0",
+  "text_sha256": "8a7a8cf0c2aed2f2c5f417a98389fee596aa4087cbe086e57967ab01f668169f",
+  "normalization": "html-text:v1+NFC+ws-collapse:v1",
+  "char_count": 350516
+}
