@@ -1,9 +1,9 @@
 """Phase 1 capstone models: the contract between legal text and code."""
 
 from datetime import date
-from typing import Annotated, Literal
+from typing import Annotated, Literal, cast
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator, ValidationInfo
 
 STRICT = ConfigDict(strict=True, extra="forbid", frozen=True)
 
@@ -53,14 +53,29 @@ class SourceSpan(BaseModel):
     quote: str = Field(min_length=1)
 
     @model_validator(mode="after")
-    def check_shape(self) -> "SourceSpan":
+    def check_against_source(self, info: ValidationInfo) -> "SourceSpan":
         if self.start >= self.end:
             raise ValueError(f"start ({self.start}) must be before end ({self.end})")
         if len(self.quote) != self.end - self.start:
             raise ValueError(
                 f"quote is {len(self.quote)} characters but the span is {self.end - self.start}"
             )
-        # Day 8: check the quote against the source text (validation context).
+        context = cast("dict[str, object] | None", info.context)
+        source = context.get("source_text") if isinstance(context, dict) else None
+        if source is None:
+            raise ValueError("no source_text in validation context; refusing an unchecked span")
+        if not isinstance(source, str):
+            # Pydantic turns ValueError (not TypeError) into a ValidationError.
+            raise ValueError("source_text in validation context must be a str")  # noqa: TRY004
+        if self.end > len(source):
+            raise ValueError(f"span {self.start}:{self.end} runs past the source ({len(source)})")
+        actual = source[self.start : self.end]
+        if actual != self.quote:
+            raise ValueError(
+                f"quote does not match the source at {self.start}:{self.end}\n"
+                f"  record says: {self.quote!r}\n"
+                f"  source has:  {actual!r}"
+            )
         return self
 
 
