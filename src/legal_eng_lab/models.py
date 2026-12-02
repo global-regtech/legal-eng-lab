@@ -3,7 +3,7 @@
 from datetime import date
 from typing import Annotated, Literal, cast
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator, ValidationInfo
+from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, model_validator
 
 STRICT = ConfigDict(strict=True, extra="forbid", frozen=True)
 
