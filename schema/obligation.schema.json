@@ -1,0 +1,134 @@
+{
+  "$defs": {
+    "Provision": {
+      "additionalProperties": false,
+      "description": "A citable unit, e.g. Art. 5(1)(a).",
+      "properties": {
+        "article": {
+          "maximum": 99,
+          "minimum": 1,
+          "title": "Article",
+          "type": "integer"
+        },
+        "paragraph": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Paragraph"
+        },
+        "point": {
+          "anyOf": [
+            {
+              "pattern": "^[a-z]$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Point"
+        }
+      },
+      "required": [
+        "article"
+      ],
+      "title": "Provision",
+      "type": "object"
+    },
+    "SourceSpan": {
+      "additionalProperties": false,
+      "description": "A verbatim quote and where it sits in the normalized source text.",
+      "properties": {
+        "end": {
+          "minimum": 1,
+          "title": "End",
+          "type": "integer"
+        },
+        "quote": {
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "start": {
+          "minimum": 0,
+          "title": "Start",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "quote"
+      ],
+      "title": "SourceSpan",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "One deontic statement from the text: who must / must not / may do what.",
+  "properties": {
+    "action": {
+      "minLength": 3,
+      "title": "Action",
+      "type": "string"
+    },
+    "actor": {
+      "enum": [
+        "controller",
+        "processor",
+        "data_subject",
+        "supervisory_authority",
+        "member_state"
+      ],
+      "title": "Actor",
+      "type": "string"
+    },
+    "conditions": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Conditions",
+      "type": "array"
+    },
+    "id": {
+      "pattern": "^art\\d+-\\d+(-[a-z])?-\\d{2}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "modality": {
+      "enum": [
+        "obligation",
+        "prohibition",
+        "permission"
+      ],
+      "title": "Modality",
+      "type": "string"
+    },
+    "provision": {
+      "$ref": "#/$defs/Provision"
+    },
+    "span": {
+      "$ref": "#/$defs/SourceSpan"
+    }
+  },
+  "required": [
+    "id",
+    "provision",
+    "actor",
+    "modality",
+    "action",
+    "span"
+  ],
+  "title": "Obligation",
+  "type": "object"
+}
