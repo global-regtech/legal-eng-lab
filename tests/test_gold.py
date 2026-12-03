@@ -2,7 +2,6 @@
 
 from pathlib import Path
 
-
 from legal_eng_lab.models import Obligation
 from legal_eng_lab.spans import article_bounds
 
