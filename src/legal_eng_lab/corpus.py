@@ -69,7 +69,8 @@ def normalize(text: str) -> str:
     """
     text = unicodedata.normalize("NFC", text)
     lines = (" ".join(line.split()) for line in text.split("\n"))
-    return "\n".join(line for line in lines if line) + "\n"
+    body = "\n".join(line for line in lines if line)
+    return body + "\n" if body else ""  # an empty document stays empty (found by Hypothesis)
 
 
 def sha256_hex(data: bytes) -> str:
