@@ -1,0 +1,23 @@
+{
+  "name": "art6_1_lawful_processing",
+  "root": {
+    "kind": "any",
+    "cites": {"article": 6, "paragraph": 1},
+    "children": [
+      {"kind": "fact", "name": "consent", "question": "Has the data subject given consent to the processing of their personal data for one or more specific purposes?", "cites": {"article": 6, "paragraph": 1, "point": "a"}},
+      {"kind": "fact", "name": "contract", "question": "Is the processing necessary for a contract with the data subject, or for pre-contract steps at their request?", "cites": {"article": 6, "paragraph": 1, "point": "b"}},
+      {"kind": "fact", "name": "legal_obligation", "question": "Is the processing necessary for compliance with a legal obligation to which the controller is subject?", "cites": {"article": 6, "paragraph": 1, "point": "c"}},
+      {"kind": "fact", "name": "vital_interests", "question": "Is the processing necessary to protect the vital interests of the data subject or another natural person?", "cites": {"article": 6, "paragraph": 1, "point": "d"}},
+      {"kind": "fact", "name": "public_task", "question": "Is the processing necessary for a task in the public interest or in the exercise of official authority vested in the controller?", "cites": {"article": 6, "paragraph": 1, "point": "e"}},
+      {
+        "kind": "all",
+        "cites": {"article": 6, "paragraph": 1, "point": "f"},
+        "children": [
+          {"kind": "fact", "name": "legitimate_interests", "question": "Is the processing necessary for the legitimate interests pursued by the controller or a third party?", "cites": {"article": 6, "paragraph": 1, "point": "f"}},
+          {"kind": "not", "cites": {"article": 6, "paragraph": 1, "point": "f"}, "child": {"kind": "fact", "name": "interests_overridden", "question": "Are those interests overridden by the interests or fundamental rights and freedoms of the data subject?", "cites": {"article": 6, "paragraph": 1, "point": "f"}}},
+          {"kind": "not", "cites": {"article": 6, "paragraph": 1}, "child": {"kind": "fact", "name": "public_authority_task", "question": "Is this processing carried out by a public authority in the performance of its tasks?", "cites": {"article": 6, "paragraph": 1}}}
+        ]
+      }
+    ]
+  }
+}
