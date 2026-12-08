@@ -1,0 +1,12 @@
+id,provision,role,outcome,when,facts,open_texture
+art9_1,9(1),default,prohibited,special_category_data,special_category_data,"Is it really special-category data? (e.g. photos only when processed by specific technical means, Recital 51)"
+art9_2_a,9(2)(a),exception,permitted,explicit_consent AND NOT consent_excluded_by_law,explicit_consent; consent_excluded_by_law,"""explicit"" consent; which Member State law excludes consent"
+art9_2_b,9(2)(b),exception,permitted,employment_social_necessity AND employment_law_authorises,employment_social_necessity; employment_law_authorises,"""necessary""; ""appropriate safeguards"" in the authorising law or collective agreement"
+art9_2_c,9(2)(c),exception,permitted,vital_interests_necessity AND incapable_of_consent,vital_interests_necessity; incapable_of_consent,"""vital interests""; physically or legally incapable"
+art9_2_d,9(2)(d),exception,permitted,not_for_profit_activities AND members_or_regular_contacts AND NOT disclosed_without_consent,not_for_profit_activities; members_or_regular_contacts; disclosed_without_consent,"""legitimate activities with appropriate safeguards""; ""regular contact"""
+art9_2_e,9(2)(e),exception,permitted,manifestly_made_public,manifestly_made_public,"""manifestly"" made public by the data subject (not by someone else)"
+art9_2_f,9(2)(f),exception,permitted,legal_claims_or_courts,legal_claims_or_courts,"""necessary"" for legal claims"
+art9_2_g,9(2)(g),exception,permitted,substantial_public_interest_necessity AND public_interest_law_basis,substantial_public_interest_necessity; public_interest_law_basis,"""substantial"" public interest; proportionality of the law"
+art9_2_h,9(2)(h),exception,permitted,health_care_necessity AND health_law_or_contract AND professional_secrecy,health_care_necessity; health_law_or_contract; professional_secrecy,"Paragraph 3: processed by or under the responsibility of a professional bound by secrecy"
+art9_2_i,9(2)(i),exception,permitted,public_health_necessity AND public_health_law_basis,public_health_necessity; public_health_law_basis,"""serious cross-border threats""; ""suitable and specific measures"""
+art9_2_j,9(2)(j),exception,permitted,research_necessity AND research_law_basis,research_necessity; research_law_basis,"Article 89(1) safeguards; proportionality of the law"
